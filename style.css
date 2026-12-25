@@ -1,46 +1,91 @@
-/* TAMANHO DOS BISCOITOS */
-#quiz img.biscoito {
-    display: block !important;
-    position: absolute !important;
-    width: 30px !important;
-    min-width: 30px !important;
-    max-width: 30px !important;
-    height: auto !important;
-    max-height: none !important;
-    object-fit: contain !important;
-    z-index: 5 !important;
+
+/* ===== CHRISTMAS CINEMATIC FRAME ===== */
+
+.frame {
+    position: relative;
+    width: min(94%, 920px);
+    margin: 42px auto 0;
+    padding: 18px;
+    background: #fffaf1;
+    border: 1px solid #d9c39d;
+
+    box-shadow:
+        0 18px 50px rgba(0, 0, 0, 0.45),
+        0 0 25px rgba(231, 201, 141, 0.12),
+        inset 0 0 0 5px #f1e4ce;
+
+    transform: none;
 }
 
-#quiz img.biscoito-1 {
-    top: 180px !important;
-    left: 8px !important;
+/* pequenos detalhes dourados */
+.frame:before,
+.frame:after {
+    content: "✦";
+    position: absolute;
+    color: #e7c98d;
+    font-size: 22px;
+    z-index: 2;
 }
 
-#quiz img.biscoito-2 {
-    bottom: 80px !important;
-    right: 8px !important;
+.frame:before {
+    top: -13px;
+    left: 18px;
 }
 
-@media (max-width: 600px) {
-    #quiz img.biscoito {
-        width: 24px !important;
-        min-width: 24px !important;
-        max-width: 24px !important;
-    }
+.frame:after {
+    right: 18px;
+    bottom: -13px;
 }
-.cup-container {
+
+/* tela do vídeo */
+.video {
     width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin: 35px auto 25px;
+    position: relative;
+    overflow: hidden;
+    background: #080606;
+    display: block;
+    line-height: 0;
 }
 
-.cup-image {
+/* vídeo inteiro, sem cortes */
+.video video {
     display: block;
-    width: 240px;
-    max-width: 65vw;
+    width: 100%;
     height: auto;
+    max-width: 100%;
     object-fit: contain;
+    background: #080606;
+}
+
+/* textos abaixo do vídeo */
+.caption {
+    font-family: Parisienne, cursive;
+    font-size: 28px;
+    color: var(--wine);
+    margin: 24px 0 7px;
+}
+
+.note {
+    font-size: 12px;
+    color: #f1d8c4;
+    line-height: 1.9;
+    max-width: 480px;
     margin: 0 auto;
+}
+
+/* ajuste para celulares */
+@media (max-width: 600px) {
+    .frame {
+        width: 100%;
+        padding: 9px;
+        margin-top: 28px;
+    }
+
+    .caption {
+        font-size: 24px;
+    }
+
+    .note {
+        font-size: 11px;
+    }
 }
